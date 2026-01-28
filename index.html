@@ -1,0 +1,345 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mahmood Jan | Interactive CV</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-dark: #0f172a;
+            --accent-blue: #38bdf8;
+            --accent-purple: #818cf8;
+        }
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: var(--bg-dark);
+            color: #f8fafc;
+            overflow-x: hidden;
+            scroll-behavior: smooth;
+        }
+        .code-font { font-family: 'JetBrains Mono', monospace; }
+        .glass {
+            background: rgba(30, 41, 59, 0.7);
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        .gradient-text {
+            background: linear-gradient(135deg, var(--accent-blue), var(--accent-purple));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        .skill-card:hover {
+            transform: translateY(-5px);
+            border-color: var(--accent-blue);
+            box-shadow: 0 0 20px rgba(56, 189, 248, 0.2);
+        }
+        .nav-item::after {
+            content: '';
+            position: absolute;
+            bottom: -2px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: var(--accent-blue);
+            transition: width 0.3s;
+        }
+        .nav-item:hover::after { width: 100%; }
+        @keyframes float {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-10px); }
+        }
+        .floating { animation: float 3s ease-in-out infinite; }
+        
+        .profile-img-container {
+            position: relative;
+            width: 180px;
+            height: 180px;
+            border-radius: 50%;
+            padding: 4px;
+            background: linear-gradient(135deg, var(--accent-blue), var(--accent-purple));
+            box-shadow: 0 0 40px rgba(56, 189, 248, 0.4);
+        }
+        .profile-img {
+            width: 100%;
+            height: 100%;
+            border-radius: 50%;
+            object-fit: cover;
+            background: #1e293b;
+            display: block;
+            border: 4px solid var(--bg-dark);
+        }
+    </style>
+</head>
+<body class="selection:bg-sky-500/30">
+
+    <!-- Navbar -->
+    <nav class="fixed w-full z-50 glass px-6 py-4 flex justify-between items-center top-0">
+        <div class="text-xl font-bold gradient-text code-font tracking-tighter">&lt;Mahmood.Jan /&gt;</div>
+        <div class="hidden md:flex space-x-8 text-sm font-medium">
+            <a href="#about" class="nav-item relative cursor-pointer">About</a>
+            <a href="#skills" class="nav-item relative cursor-pointer">Skills</a>
+            <a href="#projects" class="nav-item relative cursor-pointer">Projects</a>
+            <a href="#contact" class="nav-item relative cursor-pointer">Contact</a>
+        </div>
+        <!-- Download Button: Linked to your PDF link -->
+        <a href="https://www.pdffiller.com/s/d23sTt-y3C" target="_blank" class="bg-sky-500 hover:bg-sky-600 text-white px-4 py-2 rounded-lg text-sm transition-all shadow-lg shadow-sky-500/20 flex items-center gap-2">
+            <i data-lucide="download" class="w-4 h-4"></i> Download CV
+        </a>
+    </nav>
+
+    <!-- Hero Section -->
+    <section id="hero" class="min-h-screen pt-32 pb-20 px-6 flex flex-col items-center justify-center text-center">
+        <div class="profile-img-container mb-8 floating">
+            <img src="https://i.ibb.co/N22Fhfr4/me.png" alt="Mahmood Jan" class="profile-img" onerror="this.src='https://api.dicebear.com/7.x/avataaars/svg?seed=Mahmood'">
+        </div>
+        
+        <h1 class="text-5xl md:text-7xl font-bold mb-4 tracking-tight opacity-0 hero-title">Mahmood Jan</h1>
+        <p class="text-xl md:text-2xl text-slate-400 mb-8 max-w-2xl font-light opacity-0 hero-subtitle">
+            Software Engineer | <span class="text-sky-400">AI-Powered Game Architect</span> | 3D Specialist
+        </p>
+        <div class="flex flex-wrap justify-center gap-4 opacity-0 hero-tags">
+            <span class="glass px-4 py-2 rounded-full text-xs font-semibold text-sky-300 border-sky-500/30 uppercase tracking-widest">Unity Engine</span>
+            <span class="glass px-4 py-2 rounded-full text-xs font-semibold text-purple-300 border-purple-500/30 uppercase tracking-widest">Blender 3D</span>
+            <span class="glass px-4 py-2 rounded-full text-xs font-semibold text-emerald-300 border-emerald-500/30 uppercase tracking-widest">Prompt Engineering</span>
+        </div>
+    </section>
+
+    <!-- Main Content Container -->
+    <main class="max-w-6xl mx-auto px-6 space-y-32">
+
+        <!-- About Section -->
+        <section id="about" class="grid md:grid-cols-2 gap-12 items-center reveal">
+            <div class="glass p-8 rounded-2xl">
+                <h2 class="text-3xl font-bold mb-6 flex items-center gap-2">
+                    <i data-lucide="terminal" class="text-sky-400"></i> Executive Summary
+                </h2>
+                <p class="text-slate-300 leading-relaxed mb-6">
+                    Passionate Game Developer and 3D Designer with a B.S. in Software Engineering (2025). Specialist in building complete gameplay systems, environments, and architectural models from scratch using Unity (C#) and Blender.
+                </p>
+                <p class="text-slate-300 leading-relaxed">
+                    Skilled in creating immersive 3D experiences with clean mechanics, optimized assets, and smooth workflows. Expert in <span class="text-sky-400 font-semibold">Advanced Prompt Engineering</span> to accelerate the full development pipeline from concept to polished deployment.
+                </p>
+            </div>
+            <div class="space-y-4">
+                <div class="glass p-4 rounded-xl flex items-center gap-4 hover:border-sky-500/50 transition-colors">
+                    <div class="w-12 h-12 bg-sky-500/10 rounded-lg flex items-center justify-center"><i data-lucide="graduation-cap" class="text-sky-400"></i></div>
+                    <div>
+                        <h4 class="font-bold">B.S. Software Engineering</h4>
+                        <p class="text-xs text-slate-400">City University of Science & IT (2020 - 2025)</p>
+                    </div>
+                </div>
+                <div class="glass p-4 rounded-xl flex items-center gap-4 hover:border-purple-500/50 transition-colors">
+                    <div class="w-12 h-12 bg-purple-500/10 rounded-lg flex items-center justify-center"><i data-lucide="briefcase" class="text-purple-400"></i></div>
+                    <div>
+                        <h4 class="font-bold">Independent Developer</h4>
+                        <p class="text-xs text-slate-400">Freelance Game Dev (2022 - Present)</p>
+                    </div>
+                </div>
+                <div class="glass p-4 rounded-xl flex items-center gap-4 hover:border-emerald-500/50 transition-colors">
+                    <div class="w-12 h-12 bg-emerald-500/10 rounded-lg flex items-center justify-center"><i data-lucide="zap" class="text-emerald-400"></i></div>
+                    <div>
+                        <h4 class="font-bold">Languages</h4>
+                        <p class="text-xs text-slate-400">English, Urdu, Pashto</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Skills Section -->
+        <section id="skills">
+            <h2 class="text-3xl font-bold mb-12 text-center reveal">Technical Proficiency</h2>
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                <!-- Engineering -->
+                <div class="glass p-6 rounded-2xl skill-card transition-all duration-300 reveal">
+                    <h3 class="text-xl font-bold mb-4 text-sky-400 flex items-center gap-2">
+                        <i data-lucide="code-2"></i> Programming
+                    </h3>
+                    <ul class="space-y-2 text-slate-300 text-sm">
+                        <li class="flex justify-between"><span>C# (Unity)</span> <span class="text-sky-500">Expert</span></li>
+                        <li class="flex justify-between"><span>C++ / Python</span> <span class="text-slate-500">Intermediate</span></li>
+                        <li class="flex justify-between"><span>Git / GitHub</span> <span class="text-sky-500">Strong</span></li>
+                        <li class="flex justify-between"><span>JavaScript</span> <span class="text-slate-500">Basic</span></li>
+                    </ul>
+                </div>
+                <!-- Game Dev -->
+                <div class="glass p-6 rounded-2xl skill-card transition-all duration-300 reveal">
+                    <h3 class="text-xl font-bold mb-4 text-purple-400 flex items-center gap-2">
+                        <i data-lucide="joystick"></i> Engines & Art
+                    </h3>
+                    <ul class="space-y-2 text-slate-300 text-sm">
+                        <li class="flex justify-between"><span>Unity 6 / URP</span> <span class="text-purple-500">Specialist</span></li>
+                        <li class="flex justify-between"><span>Blender (Retopo)</span> <span class="text-purple-500">Expert</span></li>
+                        <li class="flex justify-between"><span>Substance Painter</span> <span class="text-slate-500">Intermediate</span></li>
+                        <li class="flex justify-between"><span>NavMesh / AI</span> <span class="text-slate-500">Strong</span></li>
+                    </ul>
+                </div>
+                <!-- AI Smart Thinking -->
+                <div class="glass p-6 rounded-2xl skill-card transition-all duration-300 border-emerald-500/20 reveal">
+                    <h3 class="text-xl font-bold mb-4 text-emerald-400 flex items-center gap-2">
+                        <i data-lucide="brain-circuit"></i> AI & Workflow
+                    </h3>
+                    <ul class="space-y-2 text-slate-300 text-sm">
+                        <li class="flex justify-between"><span>Prompt Engineering</span> <span class="text-emerald-500">Advanced</span></li>
+                        <li class="flex justify-between"><span>AI-Assisted Coding</span> <span class="text-emerald-500">Expert</span></li>
+                        <li class="flex justify-between"><span>Asset Pipelines</span> <span class="text-slate-500">Proficient</span></li>
+                        <li class="flex justify-between"><span>Creative Strategy</span> <span class="text-slate-500">Strong</span></li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <!-- Projects Section -->
+        <section id="projects">
+            <h2 class="text-3xl font-bold mb-12 flex items-center gap-4 reveal">
+                <i data-lucide="layers" class="text-sky-400"></i> Featured Projects
+            </h2>
+            <div class="grid gap-12">
+                <!-- Shadow of Honor -->
+                <div class="glass rounded-2xl overflow-hidden grid md:grid-cols-2 group reveal">
+                    <div class="bg-gradient-to-br from-slate-800 to-sky-900 flex items-center justify-center p-12 relative overflow-hidden">
+                        <i data-lucide="sword" class="w-32 h-32 text-white/20 group-hover:scale-110 transition-transform relative z-10"></i>
+                        <div class="absolute inset-0 bg-sky-500/10 opacity-0 group-hover:opacity-100 transition-opacity"></div>
+                    </div>
+                    <div class="p-8">
+                        <div class="flex flex-wrap justify-between items-start mb-4 gap-2">
+                            <h3 class="text-2xl font-bold">Shadow of Honor</h3>
+                            <span class="text-[10px] bg-sky-500/20 text-sky-300 px-3 py-1 rounded-full border border-sky-500/30 uppercase tracking-tighter">University Project</span>
+                        </div>
+                        <p class="text-slate-400 text-sm mb-6 leading-relaxed">
+                            A 3D horror/action experience featuring advanced Enemy AI, boss fights, and atmospheric environments. Optimized performance using Unity and C#. Assets modeled and rigged entirely in Blender.
+                        </p>
+                        <div class="flex flex-wrap gap-2">
+                            <span class="text-[10px] bg-slate-800 px-2 py-1 rounded text-slate-300 border border-white/5">Boss AI</span>
+                            <span class="text-[10px] bg-slate-800 px-2 py-1 rounded text-slate-300 border border-white/5">Cinematics</span>
+                            <span class="text-[10px] bg-slate-800 px-2 py-1 rounded text-slate-300 border border-white/5">Unity 2022</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Ashes of Escape -->
+                <div class="glass rounded-2xl overflow-hidden grid md:grid-cols-2 group reveal">
+                    <div class="p-8 order-2 md:order-1">
+                        <div class="flex flex-wrap justify-between items-start mb-4 gap-2">
+                            <h3 class="text-2xl font-bold">Ashes of Escape</h3>
+                            <span class="text-[10px] bg-emerald-500/20 text-emerald-300 px-3 py-1 rounded-full border border-emerald-500/30 uppercase tracking-tighter">In Development</span>
+                        </div>
+                        <p class="text-slate-400 text-sm mb-6 leading-relaxed">
+                            A survival-action game featuring custom character interaction systems and atmospheric level design. Implementing core gameplay loops and procedural animation blending.
+                        </p>
+                        <div class="flex flex-wrap gap-2">
+                            <span class="text-[10px] bg-slate-800 px-2 py-1 rounded text-slate-300 border border-white/5">Survival Logic</span>
+                            <span class="text-[10px] bg-slate-800 px-2 py-1 rounded text-slate-300 border border-white/5">Custom Rigging</span>
+                            <span class="text-[10px] bg-slate-800 px-2 py-1 rounded text-slate-300 border border-white/5">Blender</span>
+                        </div>
+                    </div>
+                    <div class="bg-gradient-to-br from-slate-800 to-emerald-900 flex items-center justify-center p-12 order-1 md:order-2 relative overflow-hidden">
+                        <i data-lucide="flame" class="w-32 h-32 text-white/20 group-hover:scale-110 transition-transform relative z-10"></i>
+                    </div>
+                </div>
+
+                <!-- Badminton League Pro -->
+                <div class="glass rounded-2xl overflow-hidden grid md:grid-cols-2 group reveal">
+                    <div class="bg-gradient-to-br from-slate-800 to-purple-900 flex items-center justify-center p-12 relative overflow-hidden">
+                        <i data-lucide="activity" class="w-32 h-32 text-white/20 group-hover:scale-110 transition-transform relative z-10"></i>
+                    </div>
+                    <div class="p-8">
+                        <div class="flex flex-wrap justify-between items-start mb-4 gap-2">
+                            <h3 class="text-2xl font-bold">Badminton League Pro</h3>
+                            <span class="text-[10px] bg-purple-500/20 text-purple-300 px-3 py-1 rounded-full border border-purple-500/30 uppercase tracking-tighter">Client Project</span>
+                        </div>
+                        <p class="text-slate-400 text-sm mb-6 leading-relaxed">
+                            Mobile sports game implementing physics-based shuttle aerodynamics and scoring logic. Optimized all assets for high performance on mobile platforms using URP.
+                        </p>
+                        <div class="flex flex-wrap gap-2">
+                            <span class="text-[10px] bg-slate-800 px-2 py-1 rounded text-slate-300 border border-white/5">Physics Logic</span>
+                            <span class="text-[10px] bg-slate-800 px-2 py-1 rounded text-slate-300 border border-white/5">Unity 6</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Contact Section -->
+        <section id="contact" class="pb-20 reveal">
+            <div class="glass p-12 rounded-3xl text-center">
+                <h2 class="text-4xl font-bold mb-4">Let's Build the Future</h2>
+                <p class="text-slate-400 mb-8 max-w-lg mx-auto">Currently open to Associate/Junior Software Engineering roles and innovative projects globally.</p>
+                <div class="flex flex-col lg:flex-row justify-center items-center gap-8">
+                    <a href="mailto:janmahmood505@gmail.com" class="flex items-center gap-3 hover:text-sky-400 transition-colors">
+                        <i data-lucide="mail" class="w-5 h-5"></i> janmahmood505@gmail.com
+                    </a>
+                    <a href="tel:+923209077323" class="flex items-center gap-3 hover:text-sky-400 transition-colors">
+                        <i data-lucide="phone" class="w-5 h-5"></i> +92 320 9077323
+                    </a>
+                    <div class="flex gap-4">
+                        <a href="https://github.com/ImMahmoodJan" target="_blank" class="w-10 h-10 glass rounded-lg flex items-center justify-center cursor-pointer hover:border-sky-500 transition-all text-slate-400 hover:text-sky-400"><i data-lucide="github" class="w-5 h-5"></i></a>
+                        <a href="https://www.linkedin.com/in/mahmood-jan-4720543a9/" target="_blank" class="w-10 h-10 glass rounded-lg flex items-center justify-center cursor-pointer hover:border-sky-500 transition-all text-slate-400 hover:text-sky-400"><i data-lucide="linkedin" class="w-5 h-5"></i></a>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <footer class="py-10 text-center text-slate-500 text-xs border-t border-white/5">
+        &copy; 2026 Mahmood Jan | Software Engineer & Game Developer
+    </footer>
+
+    <script>
+        window.onload = function() {
+            if (typeof lucide !== 'undefined') {
+                lucide.createIcons();
+            }
+
+            if (typeof gsap !== 'undefined') {
+                // Register ScrollTrigger plugin safely
+                if (typeof ScrollTrigger !== 'undefined') {
+                    gsap.registerPlugin(ScrollTrigger);
+                }
+
+                gsap.to(".hero-title", { duration: 1, y: 0, opacity: 1, ease: "power4.out" });
+                gsap.to(".hero-subtitle", { duration: 1, y: 0, opacity: 1, delay: 0.3, ease: "power4.out" });
+                gsap.to(".hero-tags", { duration: 1, y: 0, opacity: 1, delay: 0.5, ease: "power4.out" });
+
+                gsap.utils.toArray('.reveal').forEach((elem) => {
+                    gsap.fromTo(elem, 
+                        { y: 50, opacity: 0 },
+                        {
+                            y: 0,
+                            opacity: 1,
+                            duration: 1,
+                            ease: "power2.out",
+                            scrollTrigger: {
+                                trigger: elem,
+                                start: "top 85%",
+                                toggleActions: "play none none none"
+                            }
+                        }
+                    );
+                });
+            }
+
+            document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+                anchor.addEventListener('click', function (e) {
+                    const href = this.getAttribute('href');
+                    if(href.startsWith('#')) {
+                        e.preventDefault();
+                        const target = document.querySelector(href);
+                        if (target) {
+                            window.scrollTo({
+                                top: target.offsetTop - 80,
+                                behavior: 'smooth'
+                            });
+                        }
+                    }
+                });
+            });
+        };
+    </script>
+</body>
+</html>
